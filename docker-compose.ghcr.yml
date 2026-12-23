@@ -1,0 +1,30 @@
+# 直接拉取 GitHub Container Registry 上的镜像，不需要下载源码、不需要本地构建。
+# 只要这一个文件放到某个空目录（例如 /volume1/docker/medialinker-studio/）即可。
+#
+# 首次启动：
+#   docker compose -f docker-compose.ghcr.yml up -d
+# 更新到最新版：
+#   docker compose -f docker-compose.ghcr.yml pull
+#   docker compose -f docker-compose.ghcr.yml up -d
+# 彻底停止：
+#   docker compose -f docker-compose.ghcr.yml down
+
+services:
+  medialinker-studio:
+    image: ghcr.io/shyexh/medialinker-studio:latest
+    container_name: medialinker-studio
+    # 容器意外退出会自动拉起。后台点「关闭」也会触发这里的重启，
+    # 所以容器内「关闭」相当于重启一次；要彻底停止请在宿主机执行 compose down。
+    restart: always
+    # 用 host 网络，容器才能用 127.0.0.1 访问宿主机上的 Emby(8096) 和 OpenList(5244)
+    network_mode: host
+    environment:
+      - TZ=Asia/Shanghai
+      - ML_DATA_DIR=/app/data
+      - ML_RUNTIME=docker
+    volumes:
+      - ./data:/app/data
+    # Windows Docker Desktop 不支持 host 网络，改用下面两行，
+    # 并把配置后台里的内网地址写成宿主机 IP：
+    # ports:
+    #   - "8091:8091"

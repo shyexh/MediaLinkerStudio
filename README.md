@@ -60,7 +60,39 @@
 - 想**真正停止**服务，只能在宿主机执行 `docker compose down`；重新启动用 `docker compose up -d`。
 - 更新代码后重建镜像：在项目目录执行 `docker compose up -d --build`（配置和日志在 `./data` 卷里，不会丢）。
 
-### 方式 3：命令行
+### 方式 3：compose 直接拉 GitHub 镜像（最省事，不用源码）
+
+镜像由 GitHub Actions 自动从本仓库的 `Dockerfile` 构建，发布在 GitHub 镜像仓库（GHCR）：
+`ghcr.io/shyexh/medialinker-studio:latest`。NAS 上**只要一个 compose 文件**，不用下载整个项目、不用本地构建。
+
+1. 在 NAS 上建个空目录，把 `docker-compose.ghcr.yml` 放进去（也可以直接下载）：
+
+   ```sh
+   mkdir -p /volume1/docker/medialinker-studio && cd /volume1/docker/medialinker-studio
+   curl -O https://raw.githubusercontent.com/shyexh/MediaLinkerStudio/master/docker-compose.ghcr.yml
+   ```
+
+   群晖「Container Manager」也可以直接导入这个 yml 建项目；下载不了就手动复制文件内容存成同名文件。
+2. 启动：
+
+   ```sh
+   docker compose -f docker-compose.ghcr.yml up -d
+   ```
+
+3. 打开 `http://NAS的IP:8091/`（Emby 界面）、`http://NAS的IP:8091/__admin`（配置后台）。
+
+**更新到最新版**（代码 push 后 Actions 会自动出新版镜像）：
+
+```sh
+docker compose -f docker-compose.ghcr.yml pull
+docker compose -f docker-compose.ghcr.yml up -d
+```
+
+> 公开仓库的镜像可以直接拉，不需要登录。若提示 `denied` / `unauthorized`，到 GitHub 个人主页 → `Packages` → `medialinker-studio` → Package settings，把可见性改成 **Public**；私有仓库则需先 `docker login ghcr.io -u 你的用户名`（密码用 GitHub 的 Personal Access Token）。
+>
+> 「重启 / 关闭」按钮在容器里的表现与方式 2 相同，见上一节。
+
+### 方式 4：命令行
 
 ```sh
 node server.js
@@ -227,7 +259,8 @@ MediaLinkerStudio/
 ├── public/                可视化界面（无外部依赖，离线可用）
 ├── data/                  运行时生成：settings.json / backups / logs
 ├── start.bat / start.sh   一键启动
-└── Dockerfile / docker-compose.yml
+├── .github/workflows/docker-publish.yml   push 后自动构建并发布 GHCR 镜像
+└── Dockerfile / docker-compose.yml / docker-compose.ghcr.yml
 ```
 
 零 npm 依赖，只用 Node.js 内置模块。本项目以 **MIT** 许可证发布（见 `LICENSE`），可自由修改和分发；`data/` 已由 `.gitignore` 排除，不会把密钥和日志提交上去。原项目思路感谢 chen3861229、bpking1、thsrite（原 MediaLinker 同为 MIT）。
@@ -263,3 +296,5 @@ git add . && git commit -m "说明这次改了什么" && git push
 ```
 
 `data/`（含密钥、令牌、后台密码、日志）已在 `.gitignore` 中排除，clone 到别处后需在配置后台重新填写一次连接信息。
+
+**镜像自动发布**：每次 push 到 `main` / `master`（或打 `v*` 标签、在 Actions 页手动运行）都会触发 `.github/workflows/docker-publish.yml`，自动构建 `linux/amd64` + `linux/arm64` 两个平台的镜像并推送到 `ghcr.io/shyexh/medialinker-studio`，标签 `latest`、版本号、`sha-短提交号` 三种都有。到仓库顶部的 `Actions` 页可看构建进度，到个人主页 `Packages` 可管理镜像。首次 push 后约 3~8 分钟出第一个镜像，之后 compose 就能拉到了。

@@ -3,3 +3,4 @@ _ref*/
 node_modules/
 *.log
 .git/
+.github/
