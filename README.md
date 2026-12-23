@@ -72,7 +72,7 @@
    curl -O https://raw.githubusercontent.com/shyexh/MediaLinkerStudio/master/docker-compose.ghcr.yml
    ```
 
-   群晖「Container Manager」也可以直接导入这个 yml 建项目；下载不了就手动复制文件内容存成同名文件。
+   群晖「Container Manager」也可以直接导入这个 yml 建项目；**私有仓库的 raw 链接会 404**，这时在 GitHub 网页打开该文件、复制内容存成同名文件即可（分支是 `main` 的话把上面链接里的 `master` 换成 `main`）。
 2. 启动：
 
    ```sh
