@@ -1,0 +1,14 @@
+{
+  "name": "medialinker-studio",
+  "version": "1.0.0",
+  "description": "OpenList + Emby 302 直连代理，带可视化配置后台",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

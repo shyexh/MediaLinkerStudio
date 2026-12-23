@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediaLinker Studio · 可视化配置</title>
+<link rel="stylesheet" href="/__admin/style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24"><path d="M4 6h11l5 6-5 6H4z"/><circle cx="8" cy="12" r="1.6"/></svg></div>
+      <div><div class="brand-name">MediaLinker Studio</div><div class="brand-sub">OpenList + Emby 302 直连 · 可视化配置</div></div>
+    </div>
+    <div class="top-status">
+      <span class="pill" id="pillService"><i></i>服务运行中</span>
+      <span class="pill ghost" id="pillPort">端口 —</span>
+      <span class="pill ghost" id="pillVersion">v1.0.0</span>
+    </div>
+    <div class="top-actions">
+      <span id="dirtyTip" class="dirty-tip hidden">有未保存的更改</span>
+      <button class="btn ghost" id="btnReset">撤销更改</button>
+      <button class="btn primary" id="btnSave">保存并生效</button>
+      <span class="top-sep"></span>
+      <button class="btn ghost sm" data-svc="restart" title="重启服务">重启</button>
+      <button class="btn ghost sm btn-danger" data-svc="shutdown" title="关闭服务">关闭</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-label">配置分组</div>
+      <nav id="nav"></nav>
+      <div class="side-label" style="margin-top:18px">运维工具</div>
+      <nav id="navTools"></nav>
+      <div class="side-foot">
+        <div>配置即时生效，无需重启</div>
+        <div id="sideMeta" class="muted">—</div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div id="viewHead">
+        <h1 id="viewTitle">基础连接</h1>
+        <p id="viewDesc" class="view-desc"></p>
+      </div>
+      <div id="viewBody"></div>
+    </main>
+  </div>
+</div>
+
+<div id="loginMask" class="mask hidden">
+  <div class="login-card">
+    <div class="login-icon"><svg viewBox="0 0 24 24"><path d="M6 10V7a6 6 0 0 1 12 0v3M4 10h16v11H4z"/></svg></div>
+    <h2>管理后台已加密</h2>
+    <p>请输入在「系统与安全」中设置的管理后台密码</p>
+    <input type="password" id="loginPwd" placeholder="管理密码" autocomplete="current-password">
+    <button class="btn primary wide" id="btnLogin">进入后台</button>
+    <div id="loginErr" class="err"></div>
+  </div>
+</div>
+
+<div id="serviceMask" class="mask hidden">
+  <div class="login-card">
+    <div class="login-icon"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></div>
+    <h2 id="svcTitle">正在重启服务…</h2>
+    <p id="svcDesc">页面会在服务恢复后自动刷新，请勿关闭浏览器</p>
+    <div class="svc-progress"><div class="svc-bar"></div></div>
+    <div id="svcHint" class="result"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="/__admin/app.js"></script>
+</body>
+</html>

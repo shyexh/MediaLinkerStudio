@@ -1,0 +1,7 @@
+* text=auto
+
+# Windows 一键启动脚本保持 CRLF，避免双击时换行异常
+*.bat text eol=crlf
+
+# Linux / 群晖脚本保持 LF，避免 "bad interpreter" 错误
+*.sh text eol=lf

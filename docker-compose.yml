@@ -1,0 +1,19 @@
+services:
+  medialinker-studio:
+    build: .
+    image: medialinker-studio:1.0.0
+    container_name: medialinker-studio
+    # 容器意外退出会自动拉起。注意：后台点「关闭」按钮时也会触发这里的重启，
+    # 所以容器内「关闭」相当于重启一次；要彻底停止请在宿主机执行 docker compose down。
+    restart: always
+    # 用 host 网络，容器才能用 127.0.0.1 访问宿主机上的 Emby(8096) 和 OpenList(5244)
+    network_mode: host
+    environment:
+      - TZ=Asia/Shanghai
+      - ML_DATA_DIR=/app/data
+      - ML_RUNTIME=docker
+    volumes:
+      - ./data:/app/data
+    # 若不用 host 网络，改为下面两行，并把配置里的内网地址换成宿主机 IP 或容器名：
+    # ports:
+    #   - "8091:8091"

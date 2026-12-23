@@ -1,0 +1,18 @@
+# 运行时数据：含 API 密钥、OpenList 令牌、后台管理密码、播放日志与配置备份
+# 千万不要把 data/ 上传到 GitHub
+data/
+*.log
+
+# 依赖
+node_modules/
+
+# 编辑器 / 系统临时文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 参考仓库克隆、临时产物
+_ref*/
+*.tmp

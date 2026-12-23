@@ -1,0 +1,5 @@
+data/
+_ref*/
+node_modules/
+*.log
+.git/
